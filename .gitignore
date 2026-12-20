@@ -1,0 +1,15 @@
+out/
+*.jks
+*.keystore
+*.p12
+*.local
+*.apk
+*.idsig
+*.exe
+*.log
+*.jsonl
+.env*
+.idea/
+.vscode/
+.DS_Store
+/setup/setup

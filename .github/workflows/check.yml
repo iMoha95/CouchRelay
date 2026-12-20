@@ -1,0 +1,36 @@
+name: Verify
+on: [push, pull_request]
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.25.x'
+          cache: false
+      - name: Test local playback and desktop setup
+        run: pwsh -NoProfile -File ./check.ps1
+      - name: Ensure Android 35 tools
+        run: |
+          if [[ ! -f "$ANDROID_HOME/platforms/android-35/android.jar" || ! -x "$ANDROID_HOME/build-tools/35.0.0/aapt2" ]]; then
+            "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;35.0.0"
+          fi
+      - name: Build and verify debug APK
+        run: pwsh -NoProfile -File ./build.ps1
+      - name: Compile desktop setup
+        working-directory: setup
+        run: |
+          GOOS=windows GOARCH=amd64 go build -o ../out/test.exe .
+          GOOS=darwin GOARCH=arm64 go build -o ../out/test-mac .
+          GOOS=linux GOARCH=amd64 go build -o ../out/test-linux .
