@@ -14,7 +14,7 @@
 
 **إذا كان مكتوب «تم الربط» على شاشتك، انتقل مباشرة للخطوة ٤.**
 
-١. [حمّل التطبيق على التلفزيون](https://github.com/iMoha95/CouchRelay/releases/download/v0.2.0/CouchRelay-0.2.0.apk) وافتحه.
+١. افتح Downloader على التلفزيون وأدخل **1171402** أو [حمّل التطبيق مباشرة](https://github.com/iMoha95/CouchRelay/releases/download/v0.2.0/CouchRelay-0.2.0.apk) وافتحه.
 
 ٢. **مرة واحدة للحساب.** إذا لقيت CouchRelay 4x ضمن إضافات ستريميو المثبّتة، تخطّ هالخطوة. وإلا افتح ستريميو على الكمبيوتر ثم [أداة ويندوز](https://github.com/iMoha95/CouchRelay/releases/download/v0.2.0/CouchRelay-Setup-Windows-x64.exe) أو [أداة ماك ولينكس](SETUP.md). اضغط Enter ووافق على تثبيت الإضافة داخل ستريميو. خلّ نافذة الأداة مفتوحة عشان تشوف رمز المطابقة. إذا ما فتح ستريميو تلقائيًا، انسخ الرابط المحلي من الأداة وأضفه من Add add-on على نفس الكمبيوتر.
 

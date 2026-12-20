@@ -16,7 +16,7 @@ A small Android TV app for people whose large files play smoothly on a computer 
 
 **Already linked on this TV?** Update the APK in place and open it. If it says **Linked**, go straight to step 4.
 
-1. **Install on TV.** [Download the APK](https://github.com/iMoha95/CouchRelay/releases/download/v0.2.0/CouchRelay-0.2.0.apk) and open CouchRelay.
+1. **Install on TV.** Enter **1171402** in Downloader or [download the APK](https://github.com/iMoha95/CouchRelay/releases/download/v0.2.0/CouchRelay-0.2.0.apk) and open CouchRelay.
 2. **Add CouchRelay to Stremio once per account.** Skip this if **CouchRelay 4x** is already under *Installed*. Otherwise open Stremio Desktop, run the [Windows setup](https://github.com/iMoha95/CouchRelay/releases/download/v0.2.0/CouchRelay-Setup-Windows-x64.exe) or [Mac/Linux setup](docs/SETUP.md), press Enter and confirm **Install** in Stremio. Keep the match code handy.
 3. **Link the TV.** Choose **Find add-on**. Open a movie or episode in Stremio on that TV and wait for the sources. Go back to CouchRelay from Home. Compare the eight characters with the setup window or another linked TV. Only if they match, press **Code matches**. Paste your AIOStreams add-on link in **A** and press **Verify & save**. Leave **B** blank unless you have a second source.
 4. **Play.** Reopen the title and select **4× A** or **4× B**. If the old list was cached, try another title first. You can close setup and turn off your computer.
