@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"net/http/httptest"
 	"os"
+	"regexp"
 	"strconv"
 	"strings"
 	"testing"
@@ -35,7 +36,23 @@ func TestLocalInstall(t *testing.T) {
 		t.Fatal("unexpected id")
 	}
 	src, err := os.ReadFile("../src/Server.java")
-	if err != nil || !strings.Contains(strings.ReplaceAll(strings.ReplaceAll(strings.Join(strings.Fields(string(src)), ""), "\"+\"", ""), "\"+\"", ""), strings.Join(strings.Fields(strconv.Quote(manifest)), "")) {
+	if err != nil {
+		t.Fatal(err)
+	}
+	// The Java formatter may wrap the JSON into several adjacent string literals.
+	declaration := regexp.MustCompile("(?s)String MANIFEST\\s*=([^;]+);").FindSubmatch(src)
+	if declaration == nil {
+		t.Fatal("missing TV manifest")
+	}
+	var assembled strings.Builder
+	for _, part := range strings.Split(string(declaration[1]), "+") {
+		decoded, err := strconv.Unquote(strings.TrimSpace(part))
+		if err != nil {
+			t.Fatal(err)
+		}
+		assembled.WriteString(decoded)
+	}
+	if assembled.String() != manifest {
 		t.Fatal("TV and desktop manifest mismatch")
 	}
 	xml, err := os.ReadFile("../AndroidManifest.xml")

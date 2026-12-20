@@ -52,3 +52,5 @@ For custom release builds, pass an external single-key keystore via `-Keystore` 
 - Reopen a title and select 4× A. Seek, pause, resume, try B and stop. Compare to the **same** original source under similar conditions. Check whether the service is still running after several minutes.
 - Shut down the PC and repeat. After a TV reboot launch CouchRelay once. Test Forget on the test TV only.
 - Report the version, TV model, client, connection counts and where playback stopped. Redact identifiers, links and credentials. A green automation run does not certify physical TV compatibility.
+
+The desktop helper includes the Go runtime and standard library. [Go license](GO-LICENSE.txt).
